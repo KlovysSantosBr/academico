@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Pré-projeto</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <div class="navbar">
+        <div class="container">
+            <div class="logo">📚 Gerador ABNT</div>
+            <a href="../index.html" class="back-btn">← Voltar</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="form-container">
+            <header class="form-header">
+                <h1>Pré-projeto</h1>
+                <p>Complete todos os campos para gerar seu pré-projeto</p>
+            </header>
+
+            <div class="message hidden" id="message"></div>
+
+            <form id="articleForm">
+                <!-- Informações básicas -->
+                <section class="form-section">
+                    <h2>Informações Básicas</h2>
+                    <div class="form-group">
+                        <label for="institution">Instituição</label>
+                        <input type="text" id="institution" placeholder="Ex: Universidade Federal de..." required>
+                    </div>
+                    <div class="form-group">
+                        <label for="title">Título do Projeto</label>
+                        <textarea id="title" placeholder="Digite o título do seu pré-projeto" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="author">Autor(es)</label>
+                        <input type="text" id="author" placeholder="Ex: João Silva, Maria Santos" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="advisor">Orientador</label>
+                        <input type="text" id="advisor" placeholder="Ex: Prof. Dr. Nome Completo" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="city">Cidade</label>
+                        <input type="text" id="city" placeholder="Ex: São Paulo" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="year">Ano</label>
+                        <input type="number" id="year" placeholder="Ex: 2024" required>
+                    </div>
+                </section>
+
+                <!-- Resumo e Palavras-chave -->
+                <section class="form-section">
+                    <h2>Resumo e Palavras-chave</h2>
+                    <div class="form-group">
+                        <label for="abstract">Resumo</label>
+                        <textarea id="abstract" placeholder="Escreva um resumo do pré-projeto (150-250 palavras)" rows="6" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="keywords">Palavras-chave</label>
+                        <textarea id="keywords" placeholder="Digite as palavras-chave separadas por vírgula" rows="3" required></textarea>
+                    </div>
+                </section>
+
+                <!-- Introdução -->
+                <section class="form-section">
+                    <h2>Introdução</h2>
+                    <div class="form-group">
+                        <label for="introduction">Contexto e Problema de Pesquisa</label>
+                        <textarea id="introduction" placeholder="Introduça o tema e descreva o problema que será investigado" rows="6" required></textarea>
+                    </div>
+                </section>
+
+                <!-- Objetivos -->
+                <section class="form-section">
+                    <h2>Objetivos</h2>
+                    <div class="form-group">
+                        <label for="objectives">Objetivo Geral</label>
+                        <textarea id="objectives" placeholder="Qual é o objetivo principal do projeto?" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="specificObjectives">Objetivos Específicos</label>
+                        <textarea id="specificObjectives" placeholder="Liste os objetivos específicos (um por linha)" rows="4" required></textarea>
+                    </div>
+                </section>
+
+                <!-- Justificativa -->
+                <section class="form-section">
+                    <h2>Justificativa</h2>
+                    <div class="form-group">
+                        <label for="justification">Justificativa</label>
+                        <textarea id="justification" placeholder="Justifique a necessidade e relevância do projeto" rows="6" required></textarea>
+                    </div>
+                </section>
+
+                <!-- Revisão Bibliográfica -->
+                <section class="form-section">
+                    <h2>Revisão Bibliográfica</h2>
+                    <div class="form-group">
+                        <label for="bibliographicReview">Revisão Bibliográfica</label>
+                        <textarea id="bibliographicReview" placeholder="Descreva o estado da arte sobre o tema (principais autores, conceitos-chave)" rows="8" required></textarea>
+                    </div>
+                </section>
+
+                <!-- Metodologia -->
+                <section class="form-section">
+                    <h2>Metodologia Proposta</h2>
+                    <div class="form-group">
+                        <label for="methodology">Metodologia</label>
+                        <textarea id="methodology" placeholder="Descreva os procedimentos e métodos que serão utilizados" rows="6" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="resources">Recursos</label>
+                        <textarea id="resources" placeholder="Liste os recursos necessários (tecnologia, dados, etc.)" rows="4"></textarea>
+                    </div>
+                </section>
+
+                <!-- Cronograma -->
+                <section class="form-section">
+                    <h2>Cronograma Preliminar</h2>
+                    <div class="form-group">
+                        <label for="timeline">Cronograma</label>
+                        <textarea id="timeline" placeholder="Descreva o cronograma estimado para o projeto" rows="4"></textarea>
+                    </div>
+                </section>
+
+                <!-- Referências -->
+                <section class="form-section">
+                    <h2>Referências Bibliográficas</h2>
+                    <div class="form-group">
+                        <label for="references">Referências</label>
+                        <textarea id="references" placeholder="Liste as referências no padrão ABNT (uma por linha)" rows="6" required></textarea>
+                    </div>
+                </section>
+
+                <div class="actions">
+                    <button type="button" id="generatePDF" class="btn btn-primary">📥 Baixar em PDF</button>
+                    <button type="button" id="generateWord" class="btn btn-secondary">📄 Baixar em Word</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/docx/8.5.0/docx.min.js"></script>
+    <script src="../js/script-pre-projeto.js"></script>
+</body>
+</html>

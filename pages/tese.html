@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Tese de Doutorado</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <div class="navbar">
+        <div class="container">
+            <div class="logo">📚 Gerador ABNT</div>
+            <a href="../index.html" class="back-btn">← Voltar</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="form-container">
+            <header class="form-header">
+                <h1>Tese de Doutorado</h1>
+                <p>Complete todos os campos para gerar sua tese</p>
+            </header>
+
+            <div class="message hidden" id="message"></div>
+
+            <form id="articleForm">
+                <!-- Capa -->
+                <section class="form-section">
+                    <h2>Capa</h2>
+                    <div class="form-group">
+                        <label for="coverInstitution">Instituição</label>
+                        <input type="text" id="coverInstitution" placeholder="Ex: Universidade Federal de..." required>
+                    </div>
+                    <div class="form-group">
+                        <label for="coverTitle">Título</label>
+                        <textarea id="coverTitle" placeholder="Digite o título da tese" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="coverAuthor">Autor</label>
+                        <input type="text" id="coverAuthor" placeholder="Ex: João Silva" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="coverCity">Cidade</label>
+                        <input type="text" id="coverCity" placeholder="Ex: São Paulo" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="coverYear">Ano</label>
+                        <input type="number" id="coverYear" placeholder="Ex: 2024" required>
+                    </div>
+                </section>
+
+                <!-- Contracapa -->
+                <section class="form-section">
+                    <h2>Contracapa</h2>
+                    <div class="form-group">
+                        <label for="backcoverInstitution">Instituição</label>
+                        <input type="text" id="backcoverInstitution" placeholder="Ex: Universidade Federal de..." required>
+                    </div>
+                    <div class="form-group">
+                        <label for="backcoverTitle">Título</label>
+                        <textarea id="backcoverTitle" placeholder="Digite o título da tese" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="backcoverAuthor">Autor</label>
+                        <input type="text" id="backcoverAuthor" placeholder="Ex: João Silva" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="backcoverDescription">Descrição</label>
+                        <textarea id="backcoverDescription" placeholder="Descrição da tese (tese apresentada ao programa...)" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="backcoverCity">Cidade</label>
+                        <input type="text" id="backcoverCity" placeholder="Ex: São Paulo" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="backcoverYear">Ano</label>
+                        <input type="number" id="backcoverYear" placeholder="Ex: 2024" required>
+                    </div>
+                </section>
+
+                <!-- Banca Examinadora -->
+                <section class="form-section">
+                    <h2>Banca Examinadora</h2>
+                    <div class="form-group">
+                        <label for="boardTitle">Título (para banca)</label>
+                        <textarea id="boardTitle" placeholder="Título da tese" rows="2" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="boardAuthor">Autor</label>
+                        <input type="text" id="boardAuthor" placeholder="Ex: João Silva" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="professor1">Professor 1 (Orientador)</label>
+                        <input type="text" id="professor1" placeholder="Ex: Prof. Dr. Nome Completo" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="professor2">Professor 2</label>
+                        <input type="text" id="professor2" placeholder="Ex: Prof. Dr. Nome Completo" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="professor3">Professor 3</label>
+                        <input type="text" id="professor3" placeholder="Ex: Prof. Dr. Nome Completo" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="professor4">Professor 4</label>
+                        <input type="text" id="professor4" placeholder="Ex: Prof. Dr. Nome Completo">
+                    </div>
+                    <div class="form-group">
+                        <label for="professor5">Professor 5</label>
+                        <input type="text" id="professor5" placeholder="Ex: Prof. Dr. Nome Completo">
+                    </div>
+                </section>
+
+                <!-- Agradecimentos -->
+                <section class="form-section">
+                    <h2>Agradecimentos (opcional)</h2>
+                    <div class="form-group">
+                        <label for="acknowledgments">Agradecimentos</label>
+                        <textarea id="acknowledgments" placeholder="Texto de agradecimentos (deixar em branco se não desejado)" rows="4"></textarea>
+                    </div>
+                </section>
+
+                <!-- Resumo -->
+                <section class="form-section">
+                    <h2>Resumo e Palavras-chave</h2>
+                    <div class="form-group">
+                        <label for="abstract">Resumo</label>
+                        <textarea id="abstract" placeholder="Digite o resumo da tese" rows="6" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="keywords">Palavras-chave</label>
+                        <textarea id="keywords" placeholder="Digite as palavras-chave separadas por vírgula" rows="3" required></textarea>
+                    </div>
+                </section>
+
+                <!-- Revisão Bibliográfica -->
+                <section class="form-section">
+                    <h2>Revisão Bibliográfica</h2>
+                    <div class="form-group">
+                        <label for="bibliographicReview">Revisão Bibliográfica</label>
+                        <textarea id="bibliographicReview" placeholder="Escreva a revisão da literatura" rows="8" required></textarea>
+                    </div>
+                </section>
+
+                <!-- Introdução -->
+                <section class="form-section">
+                    <h2>Introdução</h2>
+                    <div class="form-group">
+                        <label for="introduction">Introdução</label>
+                        <textarea id="introduction" placeholder="Escreva a introdução da tese" rows="6" required></textarea>
+                    </div>
+                </section>
+
+                <!-- Objetivos -->
+                <section class="form-section">
+                    <h2>Objetivos</h2>
+                    <div class="form-group">
+                        <label for="objectives">Objetivo Geral</label>
+                        <textarea id="objectives" placeholder="Qual é o objetivo geral?" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="specificObjectives">Objetivos Específicos</label>
+                        <textarea id="specificObjectives" placeholder="Liste os objetivos específicos (um por linha)" rows="4" required></textarea>
+                    </div>
+                </section>
+
+                <!-- Metodologia -->
+                <section class="form-section">
+                    <h2>Metodologia</h2>
+                    <div class="form-group">
+                        <label for="methodology">Metodologia</label>
+                        <textarea id="methodology" placeholder="Descreva a metodologia utilizada" rows="6" required></textarea>
+                    </div>
+                </section>
+
+                <!-- Resultados -->
+                <section class="form-section">
+                    <h2>Resultados</h2>
+                    <div class="form-group">
+                        <label for="results">Resultados</label>
+                        <textarea id="results" placeholder="Apresente os resultados obtidos" rows="6" required></textarea>
+                    </div>
+                </section>
+
+                <!-- Discussão -->
+                <section class="form-section">
+                    <h2>Discussão</h2>
+                    <div class="form-group">
+                        <label for="discussion">Discussão</label>
+                        <textarea id="discussion" placeholder="Discuta os resultados" rows="6" required></textarea>
+                    </div>
+                </section>
+
+                <!-- Contribuições Originais -->
+                <section class="form-section">
+                    <h2>Contribuições Originais</h2>
+                    <div class="form-group">
+                        <label for="contributions">Contribuições Originais</label>
+                        <textarea id="contributions" placeholder="Descreva as contribuições originais da tese" rows="6" required></textarea>
+                    </div>
+                </section>
+
+                <!-- Conclusão -->
+                <section class="form-section">
+                    <h2>Conclusão</h2>
+                    <div class="form-group">
+                        <label for="conclusion">Conclusão</label>
+                        <textarea id="conclusion" placeholder="Escreva a conclusão da tese" rows="6" required></textarea>
+                    </div>
+                </section>
+
+                <!-- Referências -->
+                <section class="form-section">
+                    <h2>Referências Bibliográficas</h2>
+                    <div class="form-group">
+                        <label for="references">Referências</label>
+                        <textarea id="references" placeholder="Liste as referências no padrão ABNT (uma por linha)" rows="6" required></textarea>
+                    </div>
+                </section>
+
+                <div class="actions">
+                    <button type="button" id="generatePDF" class="btn btn-primary">📥 Baixar em PDF</button>
+                    <button type="button" id="generateWord" class="btn btn-secondary">📄 Baixar em Word</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/docx/8.5.0/docx.min.js"></script>
+    <script src="../js/script-tese.js"></script>
+</body>
+</html>

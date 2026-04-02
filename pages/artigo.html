@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Artigos Científicos</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <div class="navbar">
+        <div class="container">
+            <div class="logo">📚 Gerador ABNT</div>
+            <a href="../index.html" class="back-btn">← Voltar</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <header class="header">
+            <h1>📄 Gerador de Artigos Científicos</h1>
+            <p>Preencha os campos abaixo para gerar seu artigo em PDF ou Word</p>
+        </header>
+
+        <form id="articleForm" class="form-container">
+            <!-- CAPA -->
+            <section class="form-section">
+                <h2>1. Capa (ABNT)</h2>
+                <div class="form-group">
+                    <label for="coverInstitution">Instituição *</label>
+                    <input type="text" id="coverInstitution" name="coverInstitution" placeholder="Nome da universidade/instituição..." required>
+                </div>
+                <div class="form-group">
+                    <label for="coverTitle">Título do Trabalho *</label>
+                    <textarea id="coverTitle" name="coverTitle" placeholder="Title de Trabalho..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="coverAuthor">Nome do Autor *</label>
+                    <input type="text" id="coverAuthor" name="coverAuthor" placeholder="Nome completo do autor..." required>
+                </div>
+                <div class="form-group">
+                    <label for="coverCity">Cidade *</label>
+                    <input type="text" id="coverCity" name="coverCity" placeholder="Digite a cidade..." required>
+                </div>
+                <div class="form-group">
+                    <label for="coverYear">Ano *</label>
+                    <input type="number" id="coverYear" name="coverYear" placeholder="2026" min="2000" max="2100" required>
+                </div>
+            </section>
+
+            <!-- CONTRACAPA -->
+            <section class="form-section">
+                <h2>2. Contracapa (ABNT)</h2>
+                <div class="form-group">
+                    <label for="backcoverInstitution">Instituição *</label>
+                    <input type="text" id="backcoverInstitution" name="backcoverInstitution" placeholder="Nome da universidade/instituição..." required>
+                </div>
+                <div class="form-group">
+                    <label for="backcoverTitle">Título do Trabalho *</label>
+                    <textarea id="backcoverTitle" name="backcoverTitle" placeholder="Title do Trabalho..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="backcoverAuthor">Nome do Autor *</label>
+                    <input type="text" id="backcoverAuthor" name="backcoverAuthor" placeholder="Nome completo do autor..." required>
+                </div>
+                <div class="form-group">
+                    <label for="backcoverDescription">Descrição do Trabalho *</label>
+                    <textarea id="backcoverDescription" name="backcoverDescription" placeholder="Breve descrição do trabalho/curso..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="backcoverCity">Cidade *</label>
+                    <input type="text" id="backcoverCity" name="backcoverCity" placeholder="Digite a cidade..." required>
+                </div>
+                <div class="form-group">
+                    <label for="backcoverYear">Ano *</label>
+                    <input type="number" id="backcoverYear" name="backcoverYear" placeholder="2026" min="2000" max="2100" required>
+                </div>
+            </section>
+
+            <!-- BANCA EXAMINADORA -->
+            <section class="form-section">
+                <h2>3. Banca Examinadora</h2>
+                <div class="form-group">
+                    <label for="boardTitle">Título da Banca *</label>
+                    <input type="text" id="boardTitle" name="boardTitle" placeholder="Ex: Trabalho de Conclusão de Curso..." required>
+                </div>
+                <div class="form-group">
+                    <label for="boardAuthor">Nome do Autor *</label>
+                    <input type="text" id="boardAuthor" name="boardAuthor" placeholder="Nome completo do autor..." required>
+                </div>
+                <div class="form-group">
+                    <label for="professor1">Orientador/Professor 1 *</label>
+                    <input type="text" id="professor1" name="professor1" placeholder="Nome e titulação do professor..." required>
+                </div>
+                <div class="form-group">
+                    <label for="professor2">Professor 2 *</label>
+                    <input type="text" id="professor2" name="professor2" placeholder="Nome e titulação do professor..." required>
+                </div>
+                <div class="form-group">
+                    <label for="professor3">Professor 3</label>
+                    <input type="text" id="professor3" name="professor3" placeholder="Nome e titulação do professor..."></input>
+                </div>
+                <div class="form-group">
+                    <label for="professor4">Professor 4</label>
+                    <input type="text" id="professor4" name="professor4" placeholder="Nome e titulação do professor..."></input>
+                </div>
+            </section>
+
+            <!-- AGRADECIMENTOS -->
+            <section class="form-section">
+                <h2>4. Agradecimentos</h2>
+                <div class="form-group">
+                    <label for="acknowledgments">Texto de Agradecimentos</label>
+                    <textarea id="acknowledgments" name="acknowledgments" placeholder="Digite os agradecimentos..."></textarea>
+                </div>
+            </section>
+
+            <!-- REVISÃO BIBLIOGRÁFICA -->
+            <section class="form-section">
+                <h2>5. Revisão Bibliográfica</h2>
+                <div class="form-group">
+                    <label for="bibliographicReview">Texto da Revisão Bibliográfica *</label>
+                    <textarea id="bibliographicReview" name="bibliographicReview" placeholder="Digite a revisão da literatura/bibliográfica..." required></textarea>
+                </div>
+            </section>
+
+            <!-- Título -->
+            <section class="form-section">
+                <h2>6. Informações Básicas</h2>
+                <div class="form-group">
+                    <label for="title">Título do Artigo *</label>
+                    <input type="text" id="title" name="title" placeholder="Digite o título..." required>
+                </div>
+                <div class="form-group">
+                    <label for="authors">Autores *</label>
+                    <textarea id="authors" name="authors" placeholder="Digite os autores (separados por vírgula)..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="affiliation">Afiliação/Instituição *</label>
+                    <textarea id="affiliation" name="affiliation" placeholder="Digite a afiliação..." required></textarea>
+                </div>
+            </section>
+
+            <!-- Resumo e Palavras-chave -->
+            <section class="form-section">
+                <h2>7. Resumo e Palavras-chave</h2>
+                <div class="form-group">
+                    <label for="abstract">Resumo (Abstract) *</label>
+                    <textarea id="abstract" name="abstract" placeholder="Digite o resumo do artigo..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="keywords">Palavras-chave *</label>
+                    <textarea id="keywords" name="keywords" placeholder="Digite as palavras-chave (separadas por ponto-e-vírgula)..." required></textarea>
+                </div>
+            </section>
+
+            <!-- Introdução -->
+            <section class="form-section">
+                <h2>8. Introdução</h2>
+                <div class="form-group">
+                    <label for="introduction">Texto da Introdução *</label>
+                    <textarea id="introduction" name="introduction" placeholder="Digite a introdução do artigo..." required></textarea>
+                </div>
+            </section>
+
+            <!-- OBJETIVOS -->
+            <section class="form-section">
+                <h2>9. Objetivos</h2>
+                <div class="form-group">
+                    <label for="objectives">Objetivos Geral *</label>
+                    <textarea id="objectives" name="objectives" placeholder="Digite o objetivo geral do trabalho..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="generalObjectives">Objetivos Gerais (Detalhado) *</label>
+                    <textarea id="generalObjectives" name="generalObjectives" placeholder="Digite os objetivos gerais detalhados..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="specificObjectives">Objetivos Específicos *</label>
+                    <textarea id="specificObjectives" name="specificObjectives" placeholder="Digite os objetivos específicos (um por linha)..." required></textarea>
+                </div>
+            </section>
+
+            <!-- JUSTIFICATIVA -->
+            <section class="form-section">
+                <h2>10. Justificativa</h2>
+                <div class="form-group">
+                    <label for="justification">Texto da Justificativa *</label>
+                    <textarea id="justification" name="justification" placeholder="Digite a justificativa do trabalho..." required></textarea>
+                </div>
+            </section>
+
+            <!-- Metodologia -->
+            <section class="form-section">
+                <h2>11. Metodologia</h2>
+                <div class="form-group">
+                    <label for="methodology">Texto da Metodologia *</label>
+                    <textarea id="methodology" name="methodology" placeholder="Digite a metodologia..." required></textarea>
+                </div>
+            </section>
+
+            <!-- Resultados -->
+            <section class="form-section">
+                <h2>12. Resultados</h2>
+                <div class="form-group">
+                    <label for="results">Texto dos Resultados *</label>
+                    <textarea id="results" name="results" placeholder="Digite os resultados..." required></textarea>
+                </div>
+            </section>
+
+            <!-- Discussão -->
+            <section class="form-section">
+                <h2>13. Discussão</h2>
+                <div class="form-group">
+                    <label for="discussion">Texto da Discussão *</label>
+                    <textarea id="discussion" name="discussion" placeholder="Digite a discussão..." required></textarea>
+                </div>
+            </section>
+
+            <!-- Conclusão -->
+            <section class="form-section">
+                <h2>14. Conclusão</h2>
+                <div class="form-group">
+                    <label for="conclusion">Texto da Conclusão *</label>
+                    <textarea id="conclusion" name="conclusion" placeholder="Digite a conclusão..." required></textarea>
+                </div>
+            </section>
+
+            <!-- Referências -->
+            <section class="form-section">
+                <h2>15. Referências</h2>
+                <div class="form-group">
+                    <label for="references">Referências Bibliográficas *</label>
+                    <textarea id="references" name="references" placeholder="Digite as referências (uma por linha)..." required></textarea>
+                </div>
+            </section>
+
+            <!-- Botões de Ação -->
+            <section class="form-section button-section">
+                <button type="button" id="generatePDF" class="btn btn-primary">📥 Baixar em PDF</button>
+                <button type="button" id="generateWord" class="btn btn-secondary">📄 Baixar em Word</button>
+                <button type="reset" class="btn btn-reset">🔄 Limpar Formulário</button>
+            </section>
+        </form>
+
+        <div id="message" class="message hidden"></div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/docx/8.5.0/docx.min.js"></script>
+    <script src="../js/script.js"></script>
+</body>
+</html>
